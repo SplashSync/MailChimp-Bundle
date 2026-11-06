@@ -91,6 +91,7 @@
                 "ext-json":                             "*",
                 "splash/php-bundle":                    "^3.0",
                 "splash/openapi":                       "^3.0",
+                "splash/scopes":                        "^1.0",
                 "symfony/console":                      "^7.4",
                 "symfony/http-kernel":                  "^7.4",
                 "symfony/framework-bundle":             "^7.4",

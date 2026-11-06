@@ -122,8 +122,8 @@ trait MailChimpApiTrait
             return $this->connexions[$cacheKey];
         }
         //====================================================================//
-        // Safety check
-        Assert::true($this->selfTest(), "Self-test fails... Unable to create API Connexion!");
+        // Safety check (Mailing List checked by List-Scoped Connexion only)
+        Assert::true($this->selfTest(false), "Self-test fails... Unable to create API Connexion!");
         //====================================================================//
         // Fetch Connector Configuration
         $config = $this->getConfiguration();

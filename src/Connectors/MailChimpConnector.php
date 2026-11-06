@@ -90,8 +90,8 @@ class MailChimpConnector extends AbstractConnector implements PrimaryKeysInterfa
     public function ping() : bool
     {
         //====================================================================//
-        // Safety Check => Verify Self test Pass
-        if (!$this->selfTest()) {
+        // Safety Check => Verify Self test Pass (Mailing List not required)
+        if (!$this->selfTest(false)) {
             return false;
         }
         //====================================================================//
@@ -115,8 +115,8 @@ class MailChimpConnector extends AbstractConnector implements PrimaryKeysInterfa
     public function connect() : bool
     {
         //====================================================================//
-        // Safety Check => Verify Self test Pass
-        if (!$this->selfTest()) {
+        // Safety Check => Verify Self test Pass (Mailing List not required)
+        if (!$this->selfTest(false)) {
             return false;
         }
         //====================================================================//
@@ -204,9 +204,14 @@ class MailChimpConnector extends AbstractConnector implements PrimaryKeysInterfa
     }
 
     /**
-     * {@inheritdoc}
+     * Verify Connector Configuration.
+     *
+     * Mailing List selection is required, except for Ping & Connect,
+     * as available lists are fetched during Connect.
+     *
+     * @param bool $full Full check, including Mailing List selection
      */
-    public function selfTest() : bool
+    public function selfTest(bool $full = true) : bool
     {
         $config = $this->getConfiguration();
 
@@ -224,6 +229,15 @@ class MailChimpConnector extends AbstractConnector implements PrimaryKeysInterfa
         //====================================================================//
         if (!MailChimpEndpoints::isValidApiKey($config["ApiKey"])) {
             Splash::log()->err("Api Key format is Invalid (expected: key-server)");
+
+            return false;
+        }
+
+        //====================================================================//
+        // Verify Mailing List is Selected
+        //====================================================================//
+        if ($full && empty($config["ApiList"])) {
+            Splash::log()->err("No Mailing List Selected");
 
             return false;
         }
